@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aryan Kancherla, software engineer</title>
+  <meta name="description" content="Projects and internships by Aryan Kancherla, a Computer Science and Education student at the University of Illinois Urbana-Champaign.">
+  <meta name="theme-color" content="#5B4B8A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+15&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="intro">
+    <div>
+      <h1>Aryan Kancherla</h1>
+      <p>Hi! My name is Aryan Kancherla, a junior studying Computer Science and Education at the University of Illinois Urbana-Champaign. Take a look at some of my projects and experiences!</p>
+    </div>
+    <nav aria-label="Sections">
+      <a class="btn" href="#projects">Projects</a>
+      <a class="btn btn-plain" href="#experience">Experience</a>
+      <a class="btn btn-plain" href="#skills">Skills</a>
+      <a class="btn btn-plain" href="#education">Education</a>
+      <a class="btn btn-plain" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="game" id="game">
+    <canvas class="stage" id="stage" role="img" aria-label="Pixel art room at night with a character you can walk around. Every object opens a section that is also in the menu above."></canvas>
+    <div class="talk">
+      <p id="talk-text" aria-live="polite"></p>
+      <button class="btn" id="talk-open" type="button" hidden>Open</button>
+      <p class="progress" id="progress"></p>
+    </div>
+  </div>
+
+  <main id="sections">
+    <section class="panel" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <div class="inventory">
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="hardware-hub">
+            <canvas class="icon" data-icon="gpu" width="24" height="24" aria-hidden="true"></canvas>
+            <span class="item-name">Hardware Hub</span>
+            <span class="item-note">Finds used PC parts for less</span>
+          </button>
+        </h3>
+        <div class="details" id="hardware-hub">
+          <p class="meta">Solo developer, July 2026 to present</p>
+          <ul>
+            <li>Built a full-stack app that matches PCPartPicker part lists to eBay listings, surfacing $200-300 in used-part savings.</li>
+            <li>Built a Groq LLM classifier that ranks listings by match confidence, using per-category policies stored in Supabase.</li>
+            <li>Designed a rule-based seller trust engine in Python that scores weighted signals and flags risks for each category.</li>
+            <li>Cut per-part latency about 39x on cache hits with Upstash Redis, and made full-build loads 2.7x faster with parallel fetches.</li>
+          </ul>
+          <a class="btn" href=https://github.com/aryan-kancherla/Used-PC-Part-Finder>View Hardware Hub</a>
+          
+        </div>
+
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="parquet-engine">
+            <canvas class="icon" data-icon="crate" width="24" height="24" aria-hidden="true"></canvas>
+            <span class="item-name">MariaDB Parquet Storage Engine</span>
+            <span class="item-note">Stores database tables for less</span>
+          </button>
+        </h3>
+        <div class="details" id="parquet-engine">
+          <p class="meta">Backend developer (via Gies Disruption Lab), January to May 2026</p>
+          <ul>
+            <li>Developed a MariaDB storage engine plugin in C++ that converts table data into Parquet files and streams the output to S3.</li>
+            <li>Reduced storage costs by about 60% over row-based formats with Parquet's columnar compression and encoding.</li>
+            <li>Implemented the full table handler lifecycle on an in-memory DuckDB session, making analytical reads 2x faster.</li>
+          </ul>
+          <!-- Placeholder: replace with <a class="btn" href="PROJECT_URL">View MariaDB Parquet Storage Engine</a> -->
+           <a class="btn" href=https://github.com/ayushchandra8907/server>View MariaDB Parquet Storage Engine</a>
+        </div>
+
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="nexus-ai">
+            <canvas class="icon" data-icon="book" width="24" height="24" aria-hidden="true"></canvas>
+            <span class="item-name">Nexus AI</span>
+            <span class="item-note">Teaches prompt engineering</span>
+          </button>
+        </h3>
+        <div class="details" id="nexus-ai">
+          <p class="meta">Full-stack developer (via Gies Disruption Lab), September to December 2025</p>
+          <ul>
+            <li>Developed a retrieval-augmented generation (RAG) education platform with AWS Bedrock and the OpenAI API to teach prompt engineering skills.</li>
+            <li>Connected the retrieval pipeline to the React frontend through a Flask API, cutting query response latency by 35%.</li>
+            <li>Extracted and chunked 100+ PDFs in Python with LangChain and Unstructured, storing the text in Supabase.</li>
+            <li>Automated text summaries with the OpenAI API, cutting manual document review by about 40%.</li>
+          </ul>
+          <!-- Placeholder: replace with <a class="btn" href="PROJECT_URL">View Nexus AI</a> -->
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <div class="inventory">
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="unitedhealth">
+            <span class="item-name">UnitedHealth Group</span>
+            <span class="item-note">June to August 2026</span>
+          </button>
+        </h3>
+        <div class="details" id="unitedhealth">
+          <p class="details-lead">Software Engineer Intern</p>
+          <p class="meta">Eden Prairie, Minnesota</p>
+          <ul>
+            <li>Engineered a requisition builder app in React and TypeScript, cutting wrong entries across 30+ monthly requisitions.</li>
+            <li>Integrated the Microsoft Graph API for real-time people search that fills in managers automatically.</li>
+            <li>Analyzed 700+ SharePoint requisitions with pandas, quantified inefficiencies and presented the results to stakeholders.</li>
+            <li>Built a SharePoint REST API service layer that maps 40+ form fields to list columns, with full create, read, update and delete support.</li>
+          </ul>
+        </div>
+
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="butter">
+            <span class="item-name">Butter</span>
+            <span class="item-note">January to March 2026</span>
+          </button>
+        </h3>
+        <div class="details" id="butter">
+          <p class="details-lead">Software Engineer Intern</p>
+          <p class="meta">Remote, venture-backed iOS startup</p>
+          <ul>
+            <li>Shipped 5+ SwiftUI screens for a customizable iOS keyboard, streamlining onboarding and monetization.</li>
+            <li>Integrated AdMob with Firebase Functions to validate ad completions on the server, cutting fraudulent claims by 15%.</li>
+            <li>Built a StoreKit 2 in-app purchasing system for virtual currency, updating wallet balances through Firestore transactions.</li>
+          </ul>
+        </div>
+
+        <h3 class="slot">
+          <button class="item" type="button" aria-controls="rr-donnelley">
+            <span class="item-name">RR Donnelley</span>
+            <span class="item-note">May to August 2025</span>
+          </button>
+        </h3>
+        <div class="details" id="rr-donnelley">
+          <p class="details-lead">Software Engineer Intern</p>
+          <p class="meta">Warrenville, Illinois</p>
+          <ul>
+            <li>Built a full-stack order entry platform in ASP.NET, replacing legacy tools across 100+ U.S. facilities.</li>
+            <li>Engineered an AJAX-driven front end with HTML, Bootstrap and JavaScript, cutting data lookup latency by 40%.</li>
+            <li>Optimized SQL queries joining customer and packaging data across 10 analytics reports, cutting runtime by 20%.</li>
+            <li>Resolved 5 production defects in the C# order entry codebase, reducing user-reported errors by 15%.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <h3>Languages</h3>
+      <ul class="chips">
+        <li>Java</li>
+        <li>C++</li>
+        <li>C#</li>
+        <li>Swift</li>
+        <li>Python</li>
+        <li>R</li>
+        <li>SQL</li>
+        <li>TypeScript</li>
+        <li>JavaScript</li>
+        <li>HTML</li>
+        <li>Verilog</li>
+        <li>MIPS Assembly</li>
+      </ul>
+      <h3>Frameworks and libraries</h3>
+      <ul class="chips">
+        <li>React</li>
+        <li>SwiftUI</li>
+        <li>ASP.NET</li>
+        <li>FastAPI</li>
+        <li>Flask</li>
+        <li>StoreKit 2</li>
+        <li>pandas</li>
+        <li>NumPy</li>
+        <li>Bootstrap</li>
+        <li>jQuery</li>
+        <li>Tailwind CSS</li>
+        <li>Material UI</li>
+        <li>Fluent UI</li>
+        <li>ggplot2</li>
+        <li>rstanarm</li>
+        <li>tidyverse</li>
+      </ul>
+      <h3>AI</h3>
+      <ul class="chips">
+        <li>AWS Bedrock</li>
+        <li>OpenAI API</li>
+        <li>Groq API</li>
+        <li>LangChain</li>
+        <li>RAG</li>
+        <li>Prompt engineering</li>
+      </ul>
+      <h3>Data and tools</h3>
+      <ul class="chips">
+        <li>PostgreSQL</li>
+        <li>Supabase</li>
+        <li>Redis (Upstash)</li>
+        <li>Firebase</li>
+        <li>DuckDB</li>
+        <li>Apache Parquet</li>
+        <li>AWS S3</li>
+        <li>SharePoint Framework</li>
+        <li>Microsoft Graph API</li>
+        <li>eBay API</li>
+        <li>Azure DevOps</li>
+        <li>Vercel</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        <li>Xcode</li>
+        <li>Visual Studio Code</li>
+      </ul>
+    </section>
+
+    <section class="panel" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education</h2>
+      <h3>University of Illinois Urbana-Champaign</h3>
+      <p>Bachelor of Science in Computer Science and Education</p>
+      <p>Graduating May 2028</p>
+    </section>
+
+    <section class="panel" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Hiring software engineering interns? Message me on LinkedIn.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.linkedin.com/in/aryan-kancherla/">Message me on LinkedIn</a>
+        <a class="btn btn-plain" href="https://github.com/aryan-kancherla">GitHub</a>
+        <!-- Placeholder: replace with <a class="btn btn-plain" href="mailto:EMAIL">Email me</a> -->
+        <p class="placeholder">Email coming soon</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="window" id="window">
+    <button class="btn close" id="window-close" type="button">Close</button>
+  </dialog>
+</body>
+</html>

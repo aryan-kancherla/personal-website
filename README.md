@@ -1,1 +1,1 @@
-aryan-kancherla.github.io
+https://aryan-kancherla.github.io/personal-website/
